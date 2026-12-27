@@ -4,6 +4,12 @@ A lightweight architectural proof-of-concept for Windows 10/11 that decouples th
 
 Inspired by the classic `Ctrl+O` workflow in Norton Commander and Far Manager—extended to arbitrary native Windows applications.
 
+## Download
+
+Grab the latest standalone Windows binary (`hcc.exe`) or the full source/binary archive directly from the [Releases page](https://github.com):
+
+* **[Download hcc.exe (Latest Release)](https://github.com)** — zero-dependency native executable for Windows 10/11.
+
 ## How It Works
 
 Unlike traditional tabbed interfaces that only group homogeneous views, **Heterogeneous Window Containers** bind completely different processes into one unified frame without fragile `SetParent` reparenting:
@@ -16,7 +22,7 @@ Unlike traditional tabbed interfaces that only group homogeneous views, **Hetero
 ## Repository Structure
 
 ```text
-heterogeneous-window-containers/
+HWC/
 ├── python/          # Zero-dependency Python 3.10+ prototype (ctypes + Win32 API)
 │   ├── main.py
 │   ├── host_window.py

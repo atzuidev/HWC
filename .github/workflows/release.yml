@@ -1,0 +1,47 @@
+﻿name: Build and Release Windows Package
+
+on:
+  push:
+    tags:
+      - 'v*' # Срабатывает при отправке любого тега вида v0.1.0
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSVC Compiler
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Compile hcc.exe
+        working-directory: win-api
+        run: cl /O2 /W4 /MT main.c win32_bridge.c user32.lib /Fe:hcc.exe
+
+      - name: Package release archive
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $stageDir = "release_stage"
+          New-Item -ItemType Directory -Path $stageDir | Out-Null
+
+          # Копируем нужные файлы во временную папку
+          Copy-Item "win-api\hcc.exe" -Destination $stageDir
+          Copy-Item "README.md" -Destination $stageDir
+          Copy-Item "python" -Destination "$stageDir\python" -Recurse
+
+          # Упаковываем в архив с именем версии (например, HWC-v0.1.0-win64.zip)
+          Compress-Archive -Path "$stageDir\*" -DestinationPath "HWC-$tag-win64.zip"
+
+      - name: Create Release and Upload Assets
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            win-api/hcc.exe
+            HWC-*-win64.zip
+          generate_release_notes: true
