@@ -1,0 +1,1 @@
+@cl /O2 /W4 /MT main.c win32_bridge.c user32.lib /Fe:hcc.exe
