@@ -6,9 +6,9 @@ Inspired by the classic `Ctrl+O` workflow in Norton Commander and Far Manager—
 
 ## Download
 
-Grab the latest standalone Windows binary (`hcc.exe`) or the full source/binary archive directly from the [Releases page](https://github.com):
+Grab the latest standalone Windows binary (`hcc.exe`) or the full source/binary archive directly from the [Releases page](https://github.com/atzuidev/HWC/releases):
 
-* **[Download hcc.exe (Latest Release)](https://github.com)** — zero-dependency native executable for Windows 10/11.
+* **[Download hcc.exe (Latest Release)](https://github.com/atzuidev/HWC/releases/latest/download/hcc.exe)** — zero-dependency native executable for Windows 10/11.
 
 ## How It Works
 
